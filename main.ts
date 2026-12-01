@@ -23,6 +23,12 @@ if (/[\r\n]/.test(LINE)) {
 }
 // The gate rejects whitespace-only text, and edge whitespace would be
 // sloppy in a one-line entry, so refuse it rather than trimming silently.
+// A stray space before the final period would read as a typo in a
+// one-line entry, so refuse it rather than trimming silently.
+if (/ \.$/.test(LINE)) {
+  console.error("Line must not have a space before the final period");
+  process.exit(1);
+}
 if (LINE !== LINE.trim()) {
   console.error("Line must not start or end with whitespace");
   process.exit(1);
